@@ -4,11 +4,16 @@ from __future__ import annotations
 
 import tempfile
 import time
-import tkinter as tk
 import unittest
 from pathlib import Path
 
-from excel_column_extractor.gui import ExcelExtractorApp
+try:
+    import tkinter as tk
+    from excel_column_extractor.gui import ExcelExtractorApp
+except ImportError:
+    tk = None
+    ExcelExtractorApp = None
+
 from tests.helpers import (
     copy_fixture,
     make_multi_sheet_workbook,
@@ -18,6 +23,8 @@ from tests.helpers import (
 
 class GuiTests(unittest.TestCase):
     def setUp(self) -> None:
+        if tk is None or ExcelExtractorApp is None:
+            self.skipTest("当前环境没有可用的 tkinter。")
         try:
             self.root = tk.Tk()
         except tk.TclError as exc:

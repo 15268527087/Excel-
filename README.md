@@ -1,5 +1,9 @@
 # Excel 列提取工具（excel-column-extractor）
 
+[![Tests](https://github.com/15268527087/Excel-/actions/workflows/tests.yml/badge.svg)](https://github.com/15268527087/Excel-/actions/workflows/tests.yml)
+[![Release](https://img.shields.io/github/v/release/15268527087/Excel-)](https://github.com/15268527087/Excel-/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](<LICENSE>)
+
 > **当前状态**：v0.3.0 已实现，112 项自动化测试通过。  
 > **实现环境**：Python 3.12.14 / Python 3.12.16（Conda）/ 3.14.6；`openpyxl 3.1.5`、`python-calamine 0.11.0`、`pyxlsb 1.0.10`、`odfpy 1.4.1`、`xlwt 1.3.0`。  
 > **项目定位**：离线完成 Excel/CSV 列提取，支持命令行和 tkinter 图形界面；源文件只读。
@@ -385,6 +389,25 @@ python scripts/benchmark.py --files 1 --rows 100000 --columns 20 --format csv
 
 测试和基准工作簿均由本机生成，未使用 Microsoft Excel 图形界面进行人工视觉验收；仍建议用一份真实业务文件做最终验收。开发期间另用一份约 58MB 的真实业务工作簿做过只读回归：其 4 个工作表的自动表头起始行均定位到第 1 行，首个工作表的两行合并表头成功提取 105 行数据，样式模式也能处理其中的非标准空 `<fill/>` 节点。该文件未提交到仓库，未纳入测试夹具，也未修改。
 
+### 7.2 持续集成
+
+仓库包含 [.github/workflows/tests.yml](<.github/workflows/tests.yml>)，在以下时机自动运行：
+
+- push 到 `main`；
+- 推送 `v*` 标签；
+- Pull Request；
+- GitHub Actions 页面手动触发（`workflow_dispatch`）。
+
+测试矩阵为 Windows / Ubuntu × Python 3.10 / 3.12 / 3.14。每份任务执行：
+
+1. 检出代码；
+2. 安装对应 Python 和依赖；
+3. `python -m pip check`；
+4. `python -m unittest discover -s tests -t . -v`；
+5. `python -m compileall -q src tests`。
+
+Linux 无图形环境或缺少 `tkinter` 时，GUI 冒烟测试会自动跳过；其余测试仍执行。
+
 ## 8. 项目结构
 
 ```text
@@ -395,6 +418,9 @@ python scripts/benchmark.py --files 1 --rows 100000 --columns 20 --format csv
 ├── environment.yml              Conda 环境和 conda-forge 依赖
 ├── LICENSE                      MIT 许可证
 ├── .gitignore
+├── .github/
+│   └── workflows/
+│       └── tests.yml            GitHub Actions 测试矩阵
 ├── docs/
 │   └── gui.png                  图形界面截图
 ├── scripts/
