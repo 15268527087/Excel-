@@ -35,7 +35,7 @@ v0.3.0 新增：
 
 要求：
 
-- Python 3.10 或更高版本；
+- Python 3.11 或更高版本（`python-calamine 0.11` 要求 Python 3.11+）；
 - `openpyxl`、`python-calamine`、`pyxlsb`、`odfpy`、`xlwt`；
 - 图形界面需要 `tkinter`（Windows 自带 Python 通常已包含；部分 Linux 发行版需要安装系统包）。
 
@@ -398,7 +398,7 @@ python scripts/benchmark.py --files 1 --rows 100000 --columns 20 --format csv
 - Pull Request；
 - GitHub Actions 页面手动触发（`workflow_dispatch`）。
 
-测试矩阵为 Windows / Ubuntu × Python 3.10 / 3.12 / 3.14。每份任务执行：
+测试矩阵为 Windows / Ubuntu × Python 3.11 / 3.12 / 3.14。每份任务执行：
 
 1. 检出代码；
 2. 安装对应 Python 和依赖；
