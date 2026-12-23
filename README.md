@@ -283,6 +283,20 @@ excel-extract-gui
 python -m excel_column_extractor.gui
 ```
 
+Windows 用户也可以直接双击项目根目录的 [start_gui.bat](<start_gui.bat>)。启动器会依次尝试：
+
+1. 项目 `.venv`；
+2. 名为 `excel-extract` 的 Conda 环境；
+3. 当前 `PATH` 中的 `pythonw` 或 `python`。
+
+可用以下命令检查会使用哪个 Python（不打开窗口）：
+
+```powershell
+start_gui.bat --check
+```
+
+也可以通过环境变量 `EXCEL_EXTRACT_GUI_PYTHON` 指定 Python 路径。
+
 主要操作：
 
 1. 选择 `.xlsx`、`.xlsm`、`.xlsb`、`.xls`、`.ods` 或 `.csv`。
@@ -404,7 +418,8 @@ python scripts/benchmark.py --files 1 --rows 100000 --columns 20 --format csv
 2. 安装对应 Python 和依赖；
 3. `python -m pip check`；
 4. `python -m unittest discover -s tests -t . -v`；
-5. `python -m compileall -q src tests`。
+5. `python -m compileall -q src tests`；
+6. Windows 下运行 `start_gui.bat --check` 验证启动器。
 
 Linux 无图形环境或缺少 `tkinter` 时，GUI 冒烟测试会自动跳过；其余测试仍执行。
 
@@ -417,7 +432,9 @@ Linux 无图形环境或缺少 `tkinter` 时，GUI 冒烟测试会自动跳过�
 ├── requirements.txt
 ├── environment.yml              Conda 环境和 conda-forge 依赖
 ├── LICENSE                      MIT 许可证
+├── start_gui.bat                Windows 图形界面启动器
 ├── .gitignore
+├── .gitattributes
 ├── .github/
 │   └── workflows/
 │       └── tests.yml            GitHub Actions 测试矩阵
@@ -529,6 +546,7 @@ Linux 无图形环境或缺少 `tkinter` 时，GUI 冒烟测试会自动跳过�
 - [x] 性能基准脚本
 - [x] 自动化测试（112 项）
 - [x] Conda 环境安装（environment.yml，依赖来自 conda-forge）
+- [x] Windows 图形界面启动器（start_gui.bat）
 - [x] README 与 GUI 截图
 - [ ] 真实业务 Excel 文件人工验收
 
